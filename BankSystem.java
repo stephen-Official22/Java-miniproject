@@ -39,7 +39,7 @@ public class BankSystem {
         }
     }
 
-    
+    // creating an account
     public static void createAccount() {
         System.out.println("Creating account...");
         System.out.println("Default username: stephen12 | Default pin: 2121");
