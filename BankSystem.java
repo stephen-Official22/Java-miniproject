@@ -55,22 +55,23 @@ public class BankSystem {
         menu();
     }
     else{
-        System.out.print("incorrect password");    
+        System.out.print("incorrect password or username");    
     }
     }
     
     public static void menu() {
-        boolean exist = true;
+        
+    boolean running = true;
 
-        while (true) {
-           
-            System.out.println("\n===== MENU =====");
-            System.out.println("1. Deposit");
-            System.out.println("2. Withdraw");
-            System.out.println("3. Check Balance");
-            System.out.println("4. Exit");
-            System.out.print("Choose an option (1-4): ");
+    while (running) {
+        System.out.println("\n===== MENU =====");
+        System.out.println("1. Deposit");
+        System.out.println("2. Withdraw");
+        System.out.println("3. Check Balance");
+        System.out.println("4. Exit");
+        System.out.print("Choose an option (1-4): ");
 
+        try {
             int choice = scan.nextInt();
 
             switch (choice) {
@@ -85,17 +86,18 @@ public class BankSystem {
                     break;
                 case 4:
                     System.out.println("Thank you for banking with us, have a nice day");
-                    exist = false;
+                    running = false;
                     break;
                 default:
-                    System.out.println("Invalid option");
+                    System.out.println("Invalid option. Choose 1–4.");
             }
-                    if (choice == 4){
-                         break;
-                    
-            }
+        } catch (Exception e) {
+            System.out.println(" Please enter a valid number");
+            scan.nextLine(); // these help to clear wrong input
+        }
     }
-    }
+}
+
   
     public static void deposit() {
         System.out.print("How much do you want to deposit: ");
@@ -111,7 +113,7 @@ public class BankSystem {
         System.out.print("How much do you want to withdraw: ");
         int amount = scan.nextInt();
 
-        if (amount > balance) {
+        if (balance < amount) {
             System.out.println("Insufficient funds");
         } else {
             balance -= amount;
