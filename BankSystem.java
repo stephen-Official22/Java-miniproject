@@ -125,6 +125,7 @@ public class BankSystem {
     
     public static void checkBalance() {
         System.out.printf("Your current balance is %c%d%n", symbol, balance);
+        scan.close();
     }
 }
 
